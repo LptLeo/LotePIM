@@ -34,7 +34,7 @@ export default [
       'prettier/prettier': 'error',
 
       // --- REGRAS DE CLEAN CODE & CONVENÇÕES (TypeScript / Geral) ---
-      
+
       // Pega promessas flutuantes sem await (Evita bugs silenciosos de concorrência)
       '@typescript-eslint/no-floating-promises': 'error',
 
@@ -42,20 +42,26 @@ export default [
       '@typescript-eslint/await-thenable': 'error',
 
       // Evita variáveis declaradas e não usadas (Mantém o código limpo de lixo)
-      '@typescript-eslint/no-unused-vars': ['error', { 
-        argsIgnorePattern: '^_',
-        varsIgnorePattern: '^_' 
-      }],
+      '@typescript-eslint/no-unused-vars': [
+        'error',
+        {
+          argsIgnorePattern: '^_',
+          varsIgnorePattern: '^_',
+        },
+      ],
 
       // Sugere manter funções com menos de 50 linhas para melhor legibilidade
-      'max-lines-per-function': ['warn', { 
-        max: 50, 
-        skipBlankLines: true, 
-        skipComments: true 
-      }],
+      'max-lines-per-function': [
+        'warn',
+        {
+          max: 50,
+          skipBlankLines: true,
+          skipComments: true,
+        },
+      ],
 
       // Limita a complexidade ciclomática para evitar lógica confusa
-      'complexity': ['warn', 10],
+      complexity: ['warn', 10],
 
       // Evita aninhamento profundo de blocos (Máximo de 3 níveis)
       'max-depth': ['warn', 3],
@@ -109,11 +115,9 @@ export default [
         {
           selector: 'property',
           format: null, // permite qualquer formato (ex: snake_case do TypeORM ou campos de DTOs)
-        }
+        },
       ],
     },
   },
   configPrettier,
 ];
-
-

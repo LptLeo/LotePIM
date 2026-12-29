@@ -366,13 +366,16 @@ export class InsumoEstoqueService {
     queryBuilder: SelectQueryBuilder<InsumoEstoque>,
     ordenarPor: ListInsumosQueryDto['ordenarPor'],
   ): void {
-    const ordenacoes: Record<string, () => void> = {
-      menor_estoque: () => queryBuilder.orderBy('ie.quantidade_atual', 'ASC'),
-      maior_estoque: () => queryBuilder.orderBy('ie.quantidade_atual', 'DESC'),
-      mais_recente: () => queryBuilder.orderBy('ie.recebido_em', 'DESC'),
-      menos_recente: () => queryBuilder.orderBy('ie.recebido_em', 'ASC'),
-    };
-    const ordenar = ordenacoes[ordenarPor ?? ''];
+    const ordenacoes = new Map<
+      NonNullable<ListInsumosQueryDto['ordenarPor']>,
+      () => void
+    >([
+      ['menor_estoque', () => queryBuilder.orderBy('ie.quantidade_atual', 'ASC')],
+      ['maior_estoque', () => queryBuilder.orderBy('ie.quantidade_atual', 'DESC')],
+      ['mais_recente', () => queryBuilder.orderBy('ie.recebido_em', 'DESC')],
+      ['menos_recente', () => queryBuilder.orderBy('ie.recebido_em', 'ASC')],
+    ]);
+    const ordenar = ordenarPor ? ordenacoes.get(ordenarPor) : undefined;
     if (ordenar) ordenar();
     else
       queryBuilder

@@ -16,6 +16,16 @@
   "private": true,
   "type": "module",
   "packageManager": "npm@11.12.0",
+  "overrides": {
+    "glob": "^14.0.9",
+    "minimatch": "^11.0.29",
+    "semver": "^7.8.6",
+    "tar": "^8.2.3",
+    "beasties": "^0.5.7",
+    "jsdom": "$jsdom",
+    "@types/jsdom": "^30.0.0",
+    "parse5": "^8.1.1"
+  },
   "dependencies": {
     "@angular/animations": "^21.2.0",
     "@angular/common": "^21.2.0",

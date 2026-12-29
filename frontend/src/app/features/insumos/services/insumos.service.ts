@@ -10,11 +10,7 @@ import type { RespostaPaginada } from '../../../shared/models/pagination.models.
 
 // === TIPOS DE DOMÍNIO ===
 export type StatusInsumo =
-  | 'disponivel'
-  | 'esgotado'
-  | 'a_caminho'
-  | 'pendente'
-  | 'em_uso';
+  'disponivel' | 'esgotado' | 'a_caminho' | 'pendente' | 'em_uso';
 
 export type Turno = 'manha' | 'tarde' | 'noite';
 
@@ -26,11 +22,7 @@ export interface ContagemEstoque {
 
 // === FILTROS ===
 export type OrdenacaoEstoque =
-  | 'menor_estoque'
-  | 'maior_estoque'
-  | 'mais_recente'
-  | 'menos_recente'
-  | '';
+  'menor_estoque' | 'maior_estoque' | 'mais_recente' | 'menos_recente' | '';
 
 export interface FiltrosEstoque {
   pagina?: number;

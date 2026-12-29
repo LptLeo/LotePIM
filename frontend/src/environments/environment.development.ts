@@ -1,4 +1,4 @@
-const baseUrl = 'http://192.168.15.2';
+const baseUrl = 'http://localhost';
 const urlPort = '3000';
 
 export const environment = {

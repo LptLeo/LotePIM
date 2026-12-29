@@ -16,8 +16,7 @@ dotenv.config();
 
 const databaseUrl = process.env.DATABASE_URL;
 const isUrlConnection =
-  !!databaseUrl ||
-  (!!process.env.DB_HOST && process.env.DB_HOST.startsWith('postgres'));
+  !!databaseUrl || (!!process.env.DB_HOST && process.env.DB_HOST.startsWith('postgres'));
 
 export const appDataSource = new DataSource({
   type: 'postgres',
