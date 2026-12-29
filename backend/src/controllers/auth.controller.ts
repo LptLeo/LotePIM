@@ -24,7 +24,9 @@ export class AuthController {
   logout = asyncHandler(async (req: Request, res: Response): Promise<void> => {
     const tokenAtualizacao = req.cookies.tokenAtualizacao;
     if (tokenAtualizacao) {
-      const decoded = jwt.verify(tokenAtualizacao, env.JWT_REFRESH_SECRET) as { id: number };
+      const decoded = jwt.verify(tokenAtualizacao, env.JWT_REFRESH_SECRET) as {
+        id: number;
+      };
       await this.authService.logout(decoded.id);
     }
     res.clearCookie('tokenAtualizacao', { ...COOKIE_OPTIONS });

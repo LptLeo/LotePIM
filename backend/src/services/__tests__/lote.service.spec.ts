@@ -167,7 +167,12 @@ describe('criar - verificação de saldo', () => {
   beforeEach(() => {
     service = criarService();
     (mockProdutoRepo.findOneBy as unknown as jest.Mock).mockImplementation(() =>
-      Promise.resolve({ id: 1, nome: 'Produto Teste', percentual_ressalva: 10, ativo: true }),
+      Promise.resolve({
+        id: 1,
+        nome: 'Produto Teste',
+        percentual_ressalva: 10,
+        ativo: true,
+      }),
     );
   });
 
@@ -191,7 +196,12 @@ describe('criar - criação bem-sucedida', () => {
   beforeEach(() => {
     service = criarService();
     (mockProdutoRepo.findOneBy as unknown as jest.Mock).mockImplementation(() =>
-      Promise.resolve({ id: 1, nome: 'Produto Teste', percentual_ressalva: 10, ativo: true }),
+      Promise.resolve({
+        id: 1,
+        nome: 'Produto Teste',
+        percentual_ressalva: 10,
+        ativo: true,
+      }),
     );
   });
 

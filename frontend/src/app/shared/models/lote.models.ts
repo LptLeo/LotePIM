@@ -2,11 +2,7 @@
 // Cada interface reflete exatamente o contrato da API
 
 export type LoteStatus =
-  | 'em_producao'
-  | 'aguardando_inspecao'
-  | 'aprovado'
-  | 'aprovado_restricao'
-  | 'reprovado';
+  'em_producao' | 'aguardando_inspecao' | 'aprovado' | 'aprovado_restricao' | 'reprovado';
 
 export type InsumoEstoqueStatus = 'a_caminho' | 'pendente' | 'disponivel';
 
