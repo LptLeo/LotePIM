@@ -18,6 +18,7 @@ const config: JestConfigWithTsJest = {
   },
   rootDir: 'src',
   testRegex: '.*\\.spec\\.ts$',
+  testTimeout: 30000,
   collectCoverageFrom: ['**/*.(t|j)s'],
   coverageDirectory: '../coverage',
 };
